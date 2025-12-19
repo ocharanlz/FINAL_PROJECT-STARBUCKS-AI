@@ -1,0 +1,304 @@
+/* ---------------- General Reset ---------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #f1f8f4;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------------- Header ---------------- */
+.app-header {
+    padding: 20px;
+    background: linear-gradient(135deg, #00754a, #00a86b);
+    color: white;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+.app-header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.subtitle {
+    font-size: 1rem;
+    opacity: 0.85;
+}
+
+/* ---------------- Container ---------------- */
+.container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    max-width: 700px;
+    margin: 15px auto;
+    width: 100%;
+    background: #ffffffdd;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* ---------------- Status ---------------- */
+.status {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+    background-color: #aaa;
+    transition: background 0.3s;
+}
+
+.status-dot.connected {
+    background-color: #00ff7f;
+}
+
+.status-dot.error {
+    background-color: #ff4444;
+}
+
+/* ---------------- Chat Controls ---------------- */
+.chat-controls {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.control-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+select, button {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+select {
+    background: #fdfdfd;
+}
+
+button:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+button.warning {
+    background-color: #ffcc00;
+    border-color: #e6b800;
+    color: #222;
+}
+
+button.danger {
+    background-color: #ff4444;
+    border-color: #cc0000;
+    color: white;
+}
+
+/* ---------------- Messages ---------------- */
+.messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    border-radius: 12px;
+    background-color: #fdfdfd;
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.message {
+    display: flex;
+    margin-bottom: 6px;
+    align-items: flex-start;
+}
+
+.message.assistant {
+    justify-content: flex-start;
+}
+
+.message.user {
+    justify-content: flex-end;
+}
+
+.message .message-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin: 0 10px 0 0;
+    flex-shrink: 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.message.user .message-avatar {
+    margin: 0 0 0 10px;
+    background-color: #00754a;
+    color: white;
+}
+
+.message.assistant .message-avatar {
+    background-color: #ffaa00;
+    color: white;
+}
+
+.message-content {
+    padding: 10px 14px;
+    border-radius: 14px;
+    max-width: 70%;
+    word-wrap: break-word;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+.message.assistant .message-content {
+    background-color: #fff3e0;
+    border-top-left-radius: 0;
+}
+
+.message.user .message-content {
+    background-color: #e6f2eb;
+    border-top-right-radius: 0;
+}
+
+
+.streaming-cursor {
+    display: inline-block;
+    width: 8px;
+    animation: blink 1s infinite;
+    color: #00754a;
+}
+
+@keyframes blink {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0; }
+}
+
+/* ---------------- Input Area ---------------- */
+.input-area {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+textarea {
+    flex: 1;
+    min-height: 50px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    resize: none;
+    font-size: 0.9rem;
+    background: #fefefe;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+    transition: border 0.2s;
+}
+
+textarea:focus {
+    border-color: #00754a;
+}
+
+/* Input buttons */
+.input-area button {
+    flex-shrink: 0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+/* ---------------- Footer ---------------- */
+.app-footer {
+    padding: 12px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #555;
+    background-color: #f1f8f4;
+    border-top: 1px solid #ccc;
+    box-shadow: 0 -2px 4px rgba(0,0,0,0.05);
+}
+
+/* ---------------- Responsive Adjustments ---------------- */
+@media screen and (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+
+    .chat-controls, .control-group {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .message-content {
+        max-width: 100%;
+    }
+
+    textarea {
+        min-height: 60px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .app-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .subtitle {
+        font-size: 0.85rem;
+    }
+
+    select, button {
+        font-size: 0.85rem;
+        padding: 6px 8px;
+    }
+
+    .message-avatar {
+        width: 35px;
+        height: 35px;
+    }
+
+    .message-role {
+        font-size: 0.7rem;
+    }
+
+    .message-text {
+        font-size: 0.85rem;
+    }
+
+    .input-area button {
+        padding: 6px 8px;
+        font-size: 0.85rem;
+    }
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Starbucks AI Chat - Coffee Assistant</title>
+<link rel="stylesheet" href="style.css?v=3">
+<link rel="icon" href="images/starbucks.png" type="image/png">
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="app-header">
+        <h1>☕ Starbucks Coffee Assistant</h1>
+        <div class="subtitle">Your Coffee Companion</div>
+    </div>
+
+    <!-- Main container -->
+    <div class="container">
+
+        <!-- Status -->
+        <div class="status">
+            <div id="status-dot" class="status-dot"></div>
+            <span id="status-text">Checking...</span>
+        </div>
+
+        <!-- Chat controls -->
+        <div class="chat-controls">
+            <div class="control-group">
+                <select id="model-select">
+                    <option value="">Loading models...</option>
+                </select>
+                <select id="history-select">
+                    <option value="">Select Chat History</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <button id="new-chat-btn">New Chat</button>
+                <button id="delete-chat-btn" class="danger" disabled>Delete</button>
+            </div>
+        </div>
+
+        <!-- Chat messages -->
+        <div id="messages-container" class="messages">
+            <div id="welcome-message" style="text-align: center; color: #00ff7faa; padding: 20px;">
+                Welcome! Start chatting with Starbucks Assistant ☕
+            </div>
+        </div>
+
+        <!-- Input area -->
+        <div class="input-area">
+            <textarea 
+                id="message-input" 
+                placeholder="Type your message here..." 
+                rows="1"
+                onkeydown="handleKeyDown(event)"
+                oninput="autoResize(this)"></textarea>
+            <button id="send-btn" onclick="sendMessage()">Send</button>
+            <button id="cancel-btn" onclick="cancelRequest()">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="app-footer">
+        <p>Final Project | Starbucks AI Coffee Assistant | Made by Orgasa, Lomerio, Bolante,Base,Yu. Block-A</p>
+    </div>
+
+<script src="scripts.js?v=3"></script>
+<script defer>
+/* Ensure streaming cursor exists for all assistant messages */
+function addMessageToChat(role, text) {
+    const chatContainer = document.getElementById('messages-container');
+    const bubble = document.createElement('div');
+    bubble.className = 'message ' + role;
+
+    const cursorHtml = role === 'assistant' ? '<span class="streaming-cursor">|</span>' : '';
+
+    bubble.innerHTML = `
+        <div class="message-avatar">${role === 'user' ? 'You' : '☕'}</div>
+        <div class="message-content">
+            <div class="message-role">${role === 'user' ? 'Customer' : 'Starbucks'}</div>
+            <div class="message-text">${text ? escapeHtml(text) : ''}${cursorHtml}</div>
+        </div>
+    `;
+    chatContainer.appendChild(bubble);
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+
+    return bubble.querySelector('.message-text');
+}
+
+function escapeHtml(text) {
+    const div = document.createElement('div'); 
+    div.textContent = text; 
+    return div.innerHTML; 
+}
+</script>
+</body>
+</html>
